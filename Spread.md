@@ -11,5 +11,3 @@
 [Q] does spreadjs allow to read charts records from Excel format?
 [A] No, not yet. It will be supported when SpreadJS implement Chart in future.
 ```
-## jqGrid
-* [[jqGrid Demo | http://www.trirand.com/blog/jqgrid/jqgrid.html]]
