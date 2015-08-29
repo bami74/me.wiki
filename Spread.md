@@ -1,4 +1,4 @@
-# ComponentOne
+## ComponentOne
 * [[Spreadsheet components - .NET - JavaScript - HTML5  Demos | http://spread.grapecity.com/Pages/Demos/]]
   * **[[SpreadJs Tutorial | http://spread.grapecity.com/Demos/JS/TutorialSample/#/samples]]**
   * [[Excel-Like Sample | http://spread.grapecity.com/Demos/JS/ExcelLikeSample/]]
@@ -11,5 +11,5 @@
 [Q] does spreadjs allow to read charts records from Excel format?
 [A] No, not yet. It will be supported when SpreadJS implement Chart in future.
 ```
-# jqGrid
+## jqGrid
 * [[jqGrid Demo | http://www.trirand.com/blog/jqgrid/jqgrid.html]]
