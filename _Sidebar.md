@@ -1,3 +1,3 @@
 * Programming
-  * [Java]
-  * [Spread]
+  * [[Java|Java]]
+  * [[Spread|Spread]]
