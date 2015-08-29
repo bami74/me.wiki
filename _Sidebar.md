@@ -1,6 +1,6 @@
 * Programming
   * [[Javascript]]
+    * [[Spread]]
   * [[Java]]
-  * [[Spread]]
 * DB
   * [[Oracle]]
