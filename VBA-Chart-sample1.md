@@ -1,3 +1,8 @@
+{"gitdown": "gist", "id": "515c34ad01d576f4c2ab"}
+
+<div>
+<script src="https://gist.github.com/bami74/515c34ad01d576f4c2ab.js"></script>
+</div>
 ```vb
 Private Function lExport_to_Excel_V2(objF1 As F1Book, SaveFileName As String)
 ''    On Error GoTo err1
