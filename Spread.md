@@ -1,4 +1,4 @@
-## ComponentOne
+## ComponentOne Link
 * [[Spreadsheet components - .NET - JavaScript - HTML5  Demos | http://spread.grapecity.com/Pages/Demos/]]
   * **[[SpreadJs Tutorial | http://spread.grapecity.com/Demos/JS/TutorialSample/#/samples]]**
   * [[Excel-Like Sample | http://spread.grapecity.com/Demos/JS/ExcelLikeSample/]]
