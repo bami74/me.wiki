@@ -1,3 +1,3 @@
 ## Chart
 * [[FomulaOne Chart Sample1]]
-* [[VBA Chart sample]]
+* [[VBA Chart sample1]]
