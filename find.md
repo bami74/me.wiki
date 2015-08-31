@@ -1,3 +1,4 @@
+```
 * / 는 최상위 디렉터리를 뜻함. 만약 찾고자 하는 디렉터리가 있다면 그걸로 대체
 - 파일 이름에 foobar 가 들어간 파일 찾기
    find / -name "foobar" -print
@@ -203,3 +204,4 @@ expr1 -o expr2    단축형 or: 만일 expr1이 참이면 참을 반환.
 
 - [root@rootman /root]# find / ! -atime +5 \( -name "*.o" -o -name "*.tmp" \)  
    : 4번과의 반대로 의 결과를 얻는다.
+```
