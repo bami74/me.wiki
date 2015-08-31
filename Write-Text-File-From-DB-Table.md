@@ -1,5 +1,5 @@
 ```sql
-create or replace procedure prc_to_system_list_pr(p_app_code out number,
+create or replace procedure prc_file_write_pr(p_app_code out number,
                                                       p_app_msg  out varchar2) as
   file_handle sys.utl_file.file_type; -- file handle of OS flat
   v_filename  varchar2(100);
@@ -108,5 +108,5 @@ exception
     p_app_code := sqlcode;
     p_app_msg  := substr(sqlerrm, 1, 200);
   
-end prc_to_system_list_pr;
+end prc_file_write_pr;
 ```
