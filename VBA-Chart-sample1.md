@@ -1,5 +1,3 @@
-{"gitdown": "gist", "id": "515c34ad01d576f4c2ab"}
-
 <div>
 <script src="https://gist.github.com/bami74/515c34ad01d576f4c2ab.js"></script>
 </div>
