@@ -4,14 +4,25 @@
 ## solaris 10 sprac
 * SVN Install
 ```
-설치 명령어
-# gzunzip subversion-1.8.13-sol10-sun4v-CISS.gz
-# pkgadd -d subversion-1.8.13-sol10-sun4v-CISS
+gzunzip apr-1.5.1-sol10-sun4v-CISS.gz
+gzunzip apr-util-1.5.4-sol10-sun4v-CISS.gz
+gzunzip pcre-8.37-sol10-sun4v-CISS.gz
+gzunzip subversion-1.8.13-sol10-sun4v-CISS.gz
 
-설치 순서
-apr-1.5.1-sol10-sun4v-CISS.gz
-apr-util-1.5.4-sol10-sun4v-CISS.gz
-pcre-8.37-sol10-sun4v-CISS.gz
-subversion-1.8.13-sol10-sun4v-CISS.gz
+pkgadd -d apr-1.5.1-sol10-sun4v-CISS
+pkgadd -d apr-util-1.5.4-sol10-sun4v-CISS
+pkgadd -d pcre-8.37-sol10-sun4v-CISS
+pkgadd -d subversion-1.8.13-sol10-sun4v-CISS
+
+pkginfo
+application CISSapr                          apr
+application CISSapr-util                     apr-util
+application CISSpcre                         pcre
+application CISSsubversion                   subversion
+
+my_pkgrm CISSsubversion
+my_pkgrm CISSpcre
+my_pkgrm CISSapr-util
+my_pkgrm CISSapr
 ```
 
