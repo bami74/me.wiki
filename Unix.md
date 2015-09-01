@@ -1,6 +1,9 @@
 ## Shell
 * [[find]]
 
+## Edit
+* [[VI command]]
+
 ## solaris 10 sprac
 * SVN Install
 ```
