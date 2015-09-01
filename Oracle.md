@@ -2,3 +2,4 @@
 * [[Unicode TextFile Read Write]]
 * [[DBMS_CRYPTO]]
 * [[MD5 키 생성]]
+* [[UTL_SMTP]]
