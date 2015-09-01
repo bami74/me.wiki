@@ -375,3 +375,207 @@ begin
   utl_smtp.quit(v_conn);
 end;
 ```
+```sql
+create or replace procedure mail_files_auth(p_from_name        varchar2,
+                                            p_to_name          varchar2,
+                                            p_subject          varchar2,
+                                            p_message          varchar2,
+                                            p_oracle_directory varchar2,
+                                            p_binary_file      varchar2,
+                                            p_smtp_server      varchar2,
+                                            p_smtp_server_port varchar2,
+                                            p_smtp_id          varchar2,
+                                            p_smtp_pass        varchar2) is
+  -- Example procedure to send a mail with an in line attachment
+  -- encoded in Base64
+  -- this procedure uses the following nested functions:
+  --   binary_attachment - calls:
+  --     begin_attachment - calls:
+  --       write_boundary
+  --       write_mime_header
+  --
+  --     end attachment - calls;
+  --       write_boundary
+  -- change the following line to refer to your mail server
+  --   v_smtp_server VARCHAR2(100) := '150.19.7.30';
+  --   v_smtp_server_port NUMBER := 25;
+  --   v_smtp_server VARCHAR2(100) := '125.209.209.240';
+  --   v_smtp_server_port NUMBER := 587;
+  v_directory_name varchar2(100);
+  v_file_name      varchar2(100);
+  v_mesg           varchar2(32767);
+  v_conn           utl_smtp.connection;
+  --
+  procedure write_mime_header(p_conn  in out nocopy utl_smtp.connection,
+                              p_name  in varchar2,
+                              p_value in varchar2) is
+  begin
+    utl_smtp.write_raw_data(p_conn,
+                            utl_raw.cast_to_raw(p_name || ': ' || p_value ||
+                                                utl_tcp.crlf));
+  end write_mime_header;
+
+  --
+  procedure write_boundary(p_conn in out nocopy utl_smtp.connection,
+                           p_last in boolean default false) is
+  begin
+    if (p_last) then
+      utl_smtp.write_data(p_conn,
+                          '--DMW.Boundary.605592468--' || utl_tcp.crlf);
+    else
+      utl_smtp.write_data(p_conn,
+                          '--DMW.Boundary.605592468' || utl_tcp.crlf);
+    end if;
+  end write_boundary;
+
+  --
+  procedure end_attachment(p_conn in out nocopy utl_smtp.connection,
+                           p_last in boolean default true) is
+  begin
+    utl_smtp.write_data(p_conn, utl_tcp.crlf);
+    if (p_last) then
+      write_boundary(p_conn, p_last);
+    end if;
+  end end_attachment;
+
+  --
+  procedure begin_attachment(p_conn         in out nocopy utl_smtp.connection,
+                             p_mime_type    in varchar2 default 'text/plain',
+                             p_inline       in boolean default false,
+                             p_filename     in varchar2 default null,
+                             p_transfer_enc in varchar2 default null) is
+  begin
+    write_boundary(p_conn);
+    if (p_transfer_enc is not null) then
+      write_mime_header(p_conn,
+                        'Content-Transfer-Encoding',
+                        p_transfer_enc);
+    end if;
+    write_mime_header(p_conn, 'Content-Type', p_mime_type);
+    if (p_filename is not null) then
+      if (p_inline) then
+        write_mime_header(p_conn,
+                          'Content-Disposition',
+                          'inline; filename="' || p_filename || '"');
+      else
+        write_mime_header(p_conn,
+                          'Content-Disposition',
+                          'attachment; filename="' || p_filename || '"');
+      end if;
+    end if;
+    utl_smtp.write_data(p_conn, utl_tcp.crlf);
+  end begin_attachment;
+
+  --
+  procedure binary_attachment(p_conn      in out utl_smtp.connection,
+                              p_file_name in varchar2,
+                              p_mime_type in varchar2) is
+    c_max_line_width constant pls_integer default 54;
+    v_amt         binary_integer := 672 * 3; /* ensures proper format; 2016 */
+    v_bfile       bfile;
+    v_file_length pls_integer;
+    v_buf         raw(2100);
+    v_modulo      pls_integer;
+    v_pieces      pls_integer;
+    v_file_pos    pls_integer := 1;
+  begin
+    begin_attachment(p_conn         => p_conn,
+                     p_mime_type    => p_mime_type,
+                     p_inline       => true, --p_inline => TRUE,
+                     p_filename     => p_file_name,
+                     p_transfer_enc => 'base64');
+    begin
+      v_bfile := bfilename(p_oracle_directory, p_file_name);
+      -- Get the size of the file to be attached
+      v_file_length := dbms_lob.getlength(v_bfile);
+      -- Calculate the number of pieces the file will be split up into
+      v_pieces := trunc(v_file_length / v_amt);
+      -- Calculate the remainder after dividing the file into v_amt chunks
+      v_modulo := mod(v_file_length, v_amt);
+      if (v_modulo <> 0) then
+        -- Since the file does not devide equally
+        -- we need to go round the loop an extra time to write the last
+        -- few bytes - so add one to the loop counter.
+        v_pieces := v_pieces + 1;
+      end if;
+      dbms_lob.fileopen(v_bfile, dbms_lob.file_readonly);
+      for i in 1 .. v_pieces loop
+        -- we can read at the beginning of the loop as we have already calculated
+        -- how many iterations we will take and so do not need to check
+        -- end of file inside the loop.
+        v_buf := null;
+        dbms_lob.read(v_bfile, v_amt, v_file_pos, v_buf);
+        v_file_pos := i * v_amt + 1;
+        utl_smtp.write_raw_data(p_conn, utl_encode.base64_encode(v_buf));
+      end loop;
+    end;
+    dbms_lob.fileclose(v_bfile);
+    end_attachment(p_conn => p_conn);
+  exception
+    when no_data_found then
+      end_attachment(p_conn => p_conn);
+      dbms_lob.fileclose(v_bfile);
+  end binary_attachment;
+
+  --
+  -- Main Routine
+  --
+begin
+  --
+  -- Connect and set up header information:
+  --
+  --   v_conn:= UTL_SMTP.OPEN_CONNECTION( v_smtp_server, v_smtp_server_port );
+  v_conn := utl_smtp.open_connection(p_smtp_server, p_smtp_server_port);
+  if p_smtp_id is null then
+    utl_smtp.helo(v_conn, p_smtp_server);
+  else
+    utl_smtp.ehlo(v_conn, p_smtp_server);
+    utl_smtp.command(v_conn, 'AUTH LOGIN');
+    utl_smtp.command(v_conn,
+                     utl_raw.cast_to_varchar2(utl_encode.base64_encode(utl_raw.cast_to_raw(p_smtp_id))));
+    utl_smtp.command(v_conn,
+                     utl_raw.cast_to_varchar2(utl_encode.base64_encode(utl_raw.cast_to_raw(p_smtp_pass))));
+  end if;
+  utl_smtp.mail(v_conn, p_from_name);
+  utl_smtp.rcpt(v_conn, p_to_name);
+  utl_smtp.open_data(v_conn);
+  --   UTL_SMTP.WRITE_DATA(v_conn, 'Subject: '|| p_subject ||UTL_TCP.CRLF);
+  utl_smtp.write_raw_data(v_conn,
+                          utl_raw.cast_to_raw('From: ' || p_from_name ||
+                                              utl_tcp.crlf));
+  utl_smtp.write_raw_data(v_conn,
+                          utl_raw.cast_to_raw('To: ' || p_to_name ||
+                                              utl_tcp.crlf));
+  utl_smtp.write_raw_data(v_conn,
+                          utl_raw.cast_to_raw('Subject: ' || p_subject ||
+                                              utl_tcp.crlf));
+  --
+  v_mesg := 'Content-Transfer-Encoding: 7bit' || utl_tcp.crlf ||
+            'Mime-Version: 1.0' || utl_tcp.crlf ||
+            'Content-Type: multipart/mixed;boundary="DMW.Boundary.605592468"' ||
+            utl_tcp.crlf || utl_tcp.crlf || '--DMW.Boundary.605592468' ||
+            utl_tcp.crlf || 'Content-Transfer-Encoding: binary' ||
+            utl_tcp.crlf || 'Content-Type: text/html' || utl_tcp.crlf ||
+            utl_tcp.crlf || p_message || utl_tcp.crlf ||
+            '--DMW.Boundary.605592468' || utl_tcp.crlf;
+  --
+  utl_smtp.write_raw_data(v_conn, utl_raw.cast_to_raw(v_mesg));
+  --
+  -- Add the Attachment
+  --
+  if p_binary_file is not null then
+    binary_attachment(p_conn      => v_conn,
+                      p_file_name => p_binary_file,
+                      -- Modify the mime type at the beginning of this line depending
+                      -- on the type of file being loaded.
+                      --     p_mime_type => 'text/plain; name="'||p_binary_file||'"'
+                      p_mime_type => 'application/vnd.ms-excel; name="' ||
+                                     p_binary_file || '"');
+  end if;
+  --
+  -- Send the email
+  --
+  utl_smtp.close_data(v_conn);
+  utl_smtp.quit(v_conn);
+end;
+```
