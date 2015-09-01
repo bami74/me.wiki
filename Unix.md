@@ -2,7 +2,7 @@
 * [[find]]
 
 ## Edit
-* [[VI command]]
+* [[VI command Link|http://www.antsys.co.kr/data/vi_editor.htm]]
 
 ## solaris 10 sprac
 * SVN Install
