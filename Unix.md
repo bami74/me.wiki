@@ -23,10 +23,10 @@ application CISSapr-util                     apr-util
 application CISSpcre                         pcre
 application CISSsubversion                   subversion
 
-my_pkgrm CISSsubversion
-my_pkgrm CISSpcre
-my_pkgrm CISSapr-util
-my_pkgrm CISSapr
+pkgrm CISSsubversion
+pkgrm CISSpcre
+pkgrm CISSapr-util
+pkgrm CISSapr
 ```
 
 > [[솔라리스 11 에 SVN Server 설치, 설정 - OpenCSW LINK|http://1004lucifer.blogspot.kr/2015/07/solaris-solaris-11-svn-server.html]]
