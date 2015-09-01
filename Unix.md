@@ -29,5 +29,5 @@ pkgrm CISSapr-util
 pkgrm CISSapr
 ```
 
-> [[솔라리스 11 에 SVN Server 설치, 설정 - OpenCSW LINK|http://1004lucifer.blogspot.kr/2015/07/solaris-solaris-11-svn-server.html]]
-> [[솔라리스 openssl 설정 LINK|http://www.solanara.net/solanara/openssl]]
+* [[솔라리스 11 에 SVN Server 설치, 설정 - OpenCSW LINK|http://1004lucifer.blogspot.kr/2015/07/solaris-solaris-11-svn-server.html]]
+* [[솔라리스 openssl 설정 LINK|http://www.solanara.net/solanara/openssl]]
