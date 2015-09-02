@@ -8,7 +8,7 @@
 * [[Spredsheet forum Link | http://sphelp.grapecity.com/forums/forum/spreadsheets/]]
 * [[한국 그레이프시티 공식 카페 Link | http://cafe.naver.com/grapecity/]]
 
-## SpreadJS ISSUE
+### SpreadJS ISSUE
 * **[[Spread Chart Issue Link | http://sphelp.grapecity.com/forums/topic/spreadjs-and-charts/]]**
 ```
 [Q] does spreadjs allow to read charts records from Excel format?
