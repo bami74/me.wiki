@@ -33,3 +33,20 @@ pkgrm CISSapr
 * [[솔라리스 openssl 설정 LINK|http://www.solanara.net/solanara/openssl]]
 * [[솔라리스 ssh 설정 LINK|http://ksyjkh24.tistory.com/10]]
 * [[SSH Key - 비밀번호 없이 로그인 LINK|https://opentutorials.org/module/432/3742]]
+
+```
+connect through Windows Putty but displays:
+Couldn't agree a key exchange algorithm (available: gss-group1-sha1-toWM5S1w5Ew8Mqkay+al2g==)
+
+Why? How can I solve it?
+```
+`Multiple causes can generate this error. Some possibilities:`
+```
+a) the ciphers between your client and server don't match; validate the Ciphers line /etc/ssh/sshd_config:
+grep Ciphers /etc/ssh/sshd_config
+
+b) your sshd is running without host keys (p.e. manually adding sshd to your system after install); generate the host keys:
+
+/lib/svc/method/sshd -c
+svcadm restart ssh
+```
