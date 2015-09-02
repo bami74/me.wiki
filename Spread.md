@@ -14,4 +14,4 @@
 [A] No, not yet. It will be supported when SpreadJS implement Chart in future.
 ```
 * **[[Performance Issue : SpreadJS fromJSON API Link | http://sphelp.grapecity.com/forums/topic/performance-issue-spreadjs-fromjson-api/]]**
-* **[[ExcelIOSample LINK|http://wijmo.c1.grapecity.com/demo/SpreadJS/samples/ExcelIOSample/]]**
+* **[[Excel IO Sample LINK|http://wijmo.c1.grapecity.com/demo/SpreadJS/samples/ExcelIOSample/]]**
