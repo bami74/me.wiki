@@ -16,3 +16,6 @@
 ```
 * **[[Performance Issue : SpreadJS fromJSON API Link | http://sphelp.grapecity.com/forums/topic/performance-issue-spreadjs-fromjson-api/]]**
 * **[[Excel IO Sample LINK|http://demos.componentone.com/wijmo/spreadjs/exceliosample/]]**
+
+> 현재 버전의 SpreadJS는 엑셀 익스포트, 임포트 기능을 위해서 MS머신의 IIS가 필요하다.
+> IIS를 사용할 수 없다면 엑셀(xls, xlsx) 저장 기능을 사용할 수 없다.
