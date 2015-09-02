@@ -17,4 +17,4 @@
 * **[[Performance Issue : SpreadJS fromJSON API Link | http://sphelp.grapecity.com/forums/topic/performance-issue-spreadjs-fromjson-api/]]**
 * **[[Excel IO Sample LINK|http://demos.componentone.com/wijmo/spreadjs/exceliosample/]]**
 
-> 현재 버전의 SpreadJS는 엑셀 익스포트, 임포트 기능을 위해서는 NT머신에 ASP.NET 4 and IIS 7 이 설치된 환경에서 ExcelIO.msi 를 설치한다.
+> The Excel Import and Export service requires IIS 7.0 or higher with ASP.NET. ASP.NET 4.0 is required with Microsoft Windows 7 and ASP.NET 4.5 is required with Microsoft Windows 8. The 4.0 .NET framework is also required.
