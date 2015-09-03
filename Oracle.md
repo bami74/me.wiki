@@ -10,4 +10,4 @@
 * [[prc_file_read_pr, prc_file_write_pr]]
 
 ## External Procedure
-* [[External Procedure LINK]]
+* [[External Procedure LINK|http://wiki.gurubee.net/pages/viewpage.action?pageId=21856261]]
