@@ -34,6 +34,19 @@ pkgrm CISSapr
 * [[SVN 명령어 및 기본 디렉토리 생성 , 설정 LINK|http://algina.tistory.com/162]]
 * [[솔라리스 openssl 설정 LINK|http://www.solanara.net/solanara/openssl]]
 * [[솔라리스 ssh 설정 LINK|http://ksyjkh24.tistory.com/10]]
+```
+#svcs ssh
+STATE        STIME       FMRI
+online          12:00:00     svc:/network/ssh:default
+#
+
+1. 직접 재시작
+#svcadm disable ssh [엔터] (ssh 서비스 비활성화)
+#svcadm enable ssh [엔터] (ssh 서비스 활성화)
+
+2. 재시작
+#svcadm restart ssh
+```
 * [[SSH Key - 비밀번호 없이 로그인 LINK|https://opentutorials.org/module/432/3742]]
 
 ```
