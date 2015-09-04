@@ -101,28 +101,6 @@ int main()
     /* free the memory we used for the buffer */
     free(buffer);
 
-/*
-   FILE *fp;
-   char str[1000];
-   bool bb;
-
-   fp = fopen("ansi.txt", "r");
-   memset(str, 0, 1000);
-   fgets( str, 1000, fp);
-   
-   bb = AnalyzeFormatUtf8(str, sizeof(str));
-   cout << bb << "\n";
-   fclose(fp);
-   
-   fp = fopen("utf8.txt", "r");
-   memset(str, 0, 1000);
-   fgets( str, 1000, fp);
-   
-   bb = AnalyzeFormatUtf8(str, sizeof(str));
-   cout << bb << "\n";
-   fclose(fp);
-*/   
-   
    return 0;
 }
 ```
