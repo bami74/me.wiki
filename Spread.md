@@ -1,6 +1,3 @@
-## JQuery Grid
-* [[JQuery Grid Demo Link|http://paramquery.com/demos]]
-
 ## ComponentOne
 * [[Spreadsheet components - .NET - JavaScript - HTML5  Demos Link| http://spread.grapecity.com/Pages/Demos/]]
   * **[[SpreadJs Tutorial Link | http://spread.grapecity.com/Demos/JS/TutorialSample/#/samples]]**
