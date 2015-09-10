@@ -8,6 +8,7 @@
 * [[Spredsheet forum Link | http://sphelp.grapecity.com/forums/forum/spreadsheets/]]
 * [[한국 그레이프시티 공식 카페 Link | http://cafe.naver.com/grapecity/]]
 * [[SpreadJS Wijmo Chart - JSFiddle LINK|http://jsfiddle.net/LXXLL/]]
+* [[Binding to DATA LINK|http://helpcentral.componentone.com/NetHelp/SpreadHClientUG/webframe.html#binding.html]]
 
 ### SpreadJS ISSUE
 * **[[Spread Chart Issue Link | http://sphelp.grapecity.com/forums/topic/spreadjs-and-charts/]]**
