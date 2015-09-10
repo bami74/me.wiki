@@ -8,3 +8,4 @@
 * [[JSON in JavaScript LINK|http://www.json.org/js.html]]
 * [[[jQuery] [Spring MVC 3] 튜토리얼; AJAX JSON POST Request/Response 수행하기; @RequestBody; @ResponseBody; LINK|http://jsonobject.tistory.com/9]]
 * [[spring mvc @ResponseBody, @RequestBody json + ajax LINK|http://jp1020.tistory.com/63]]
+* [[POSTING JSON TO SPRING MVC CONTROLLER LINK|https://gerrydevstory.com/2013/08/14/posting-json-to-spring-mvc-controller/]]
