@@ -7,6 +7,7 @@
   * [[Java]]
   * [[VB]]
   * [[Web]]
+  * [[Apache POI - Excel]]
 * DB
   * [[Oracle]]
 * Unix
