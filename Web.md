@@ -2,3 +2,4 @@
 * [[Apache2, Tomcat 연동 및 로드밸런싱 설정 LINK|http://fruitdev.tistory.com/25]]
 * [[아파치 톰켓 연동 LINK|http://joont.tistory.com/55]]
 * [[SAML을 이용한 SSO Service의 구현 LINK|https://docs.google.com/document/d/17BngPjdmitLHrBPIVcdr08P08clsTCD_bXJENxXvPms/edit?pref=2&pli=1]]
+* [[전자정부 SSO 연계 서비스 LINK|http://www.egovframe.go.kr/wiki/doku.php?id=egovframework:com:v2:uat:sso%EC%97%B0%EA%B3%84_%EC%84%9C%EB%B9%84%EC%8A%A4]]
