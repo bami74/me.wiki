@@ -3,3 +3,4 @@
 * [[아파치 톰켓 연동 LINK|http://joont.tistory.com/55]]
 * [[SAML을 이용한 SSO Service의 구현 LINK|https://docs.google.com/document/d/17BngPjdmitLHrBPIVcdr08P08clsTCD_bXJENxXvPms/edit?pref=2&pli=1]]
 * [[전자정부 SSO 연계 서비스 LINK|http://www.egovframe.go.kr/wiki/doku.php?id=egovframework:com:v2:uat:sso%EC%97%B0%EA%B3%84_%EC%84%9C%EB%B9%84%EC%8A%A4]]
+* [[DB를 이용한 SSO 구현 방법론 LINK|http://toe10.tistory.com/244]]
