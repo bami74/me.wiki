@@ -5,4 +5,3 @@
 * [[전자정부 SSO 연계 서비스 LINK|http://www.egovframe.go.kr/wiki/doku.php?id=egovframework:com:v2:uat:sso%EC%97%B0%EA%B3%84_%EC%84%9C%EB%B9%84%EC%8A%A4]]
 * [[DB를 이용한 SSO 구현 방법론 LINK|http://toe10.tistory.com/244]]
 * [[Tomcat 무분별하게 catalina.out 크기 커지는것 막기 LINK|http://linuxism.tistory.com/298]]
-* [[Solaris 기본 crontab LINK|http://levin01.tistory.com/1681]]
