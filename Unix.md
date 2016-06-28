@@ -1,5 +1,6 @@
 ## Shell
 * [[find]]
+* [[Solaris 기본 crontab LINK|http://levin01.tistory.com/1681]]
 
 ## Edit
 * [[VI command Link|http://www.antsys.co.kr/data/vi_editor.htm]]
