@@ -33,6 +33,7 @@ pkgrm CISSapr
 * [[Subversion - 오픈 소스 버전 제어 시스템 LINK|http://egloos.zum.com/tactlee/v/1594871]]
 * [[솔라리스 11 에 SVN Server 설치, 설정 - OpenCSW LINK|http://1004lucifer.blogspot.kr/2015/07/solaris-solaris-11-svn-server.html]]
 * [[SVN 명령어 및 기본 디렉토리 생성 , 설정 LINK|http://algina.tistory.com/162]]
+* [[svn 저장소(repository) 추가하기 LINK|http://simryang.tistory.com/53]]
 * [[솔라리스 openssl 설정 LINK|http://www.solanara.net/solanara/openssl]]
 * [[솔라리스 ssh 설정 LINK|http://ksyjkh24.tistory.com/10]]
 ```
