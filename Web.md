@@ -8,3 +8,5 @@
 * [[이클립스 상에서 maven 을 이용해 원격서버로 배포하기 LINK|http://stove99.tistory.com/71]]
 * [[alopex Grid LINK|http://grid.alopex.io/index.html]]
 * [[alopex UI LINK|http://ui.alopex.io/]]
+* [[spring security 이용한 로그인 인증-권한 처리 LINK|http://www.javaproject.kr/Document/View/1761/[Spring-%EA%B0%95%EC%A2%8C]-8%ED%9A%8C---spring-security-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%9D%B8%EC%A6%9D-%EA%B6%8C%ED%95%9C-%EC%B2%98%EB%A6%AC-%3E]]
+
